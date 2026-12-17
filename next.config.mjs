@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const withNextra = nextra({
   staticImage: true,
   defaultShowCopyCode: true,
+  unstable_shouldAddLocaleToLinks: true,
   search: {
     codeblocks: false
   }

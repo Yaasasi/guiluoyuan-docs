@@ -70,3 +70,21 @@ h1.font-extrabold {
     line-height: 2rem;
   }
 }
+
+/* 修正 Nextra 4 开启多语言路径前缀后，子页面上顶栏“首页”误高亮的问题 */
+.nextra-navbar nav a[aria-current='true']:first-child:has(~ a[aria-current='true']) {
+  font-weight: 400;
+  color: var(--x-color-gray-600);
+}
+
+.nextra-navbar nav a[aria-current='true']:first-child:has(~ a[aria-current='true']):hover {
+  color: var(--x-color-black);
+}
+
+.dark .nextra-navbar nav a[aria-current='true']:first-child:has(~ a[aria-current='true']) {
+  color: var(--x-color-gray-400);
+}
+
+.dark .nextra-navbar nav a[aria-current='true']:first-child:has(~ a[aria-current='true']):hover {
+  color: var(--x-color-gray-200);
+}
