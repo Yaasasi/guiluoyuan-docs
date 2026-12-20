@@ -55,6 +55,7 @@ export default async function RootLayout({ children, params }) {
     <html lang={lang} dir="ltr" suppressHydrationWarning>
       <Head backgroundColor={{ light: '#ffffff', dark: '#111111' }}>
         <meta httpEquiv="Content-Language" content={lang} />
+        <link rel="stylesheet" href="/fonts/975MaruSC/result.css" />
       </Head>
       <body>
         {analyticsId && (

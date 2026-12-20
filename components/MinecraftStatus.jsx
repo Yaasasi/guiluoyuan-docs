@@ -88,7 +88,7 @@ export default function MinecraftStatus({ server = 'hypixel.net' }) {
         border: '1px solid #ddd',
         borderRadius: 999,
         padding: '10px 14px',
-        fontFamily: 'ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto'
+        fontFamily: 'inherit'
       }}
       title={state.error || ''}
     >
