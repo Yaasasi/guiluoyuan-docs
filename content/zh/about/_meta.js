@@ -1,4 +1,14 @@
 export default {
-  "ourmoe": "关于我们",
-  "sponsor": "赞助我们"
+  "ourmoe": {
+    "title": "关于我们",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "sponsor": {
+    "title": "赞助我们",
+    "theme": {
+      "copyPage": false
+    }
+  }
 }

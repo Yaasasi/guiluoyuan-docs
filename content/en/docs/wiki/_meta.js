@@ -1,9 +1,44 @@
 export default {
-  "previous_playthrough": "Previous Playthrough",
-  "lifecycle_of_playthrough": "Life Cycle of Playthrough",
-  "losenone_previous_playthrough": "Losenone · Previous Playthrough",
-  "java_distribution_selection_guide_for_minecraft": "Java Distribution Selection Guide for Minecraft",
-  "minecraft_account_verification_failed": "Minecraft Account Verification Failed",
-  "teamspeak_user_guide": "TeamSpeak User Guide",
-  "losenone_skin_user_guide": "Losenone · Community Skin Server User Guide"
+  "previous_playthrough": {
+    "title": "Previous Playthrough",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "lifecycle_of_playthrough": {
+    "title": "Life Cycle of Playthrough",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "losenone_previous_playthrough": {
+    "title": "Losenone · Previous Playthrough",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "java_distribution_selection_guide_for_minecraft": {
+    "title": "Java Distribution Selection Guide for Minecraft",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "minecraft_account_verification_failed": {
+    "title": "Minecraft Account Verification Failed",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "teamspeak_user_guide": {
+    "title": "TeamSpeak User Guide",
+    "theme": {
+      "copyPage": false
+    }
+  },
+  "losenone_skin_user_guide": {
+    "title": "Losenone · Community Skin Server User Guide",
+    "theme": {
+      "copyPage": false
+    }
+  }
 }

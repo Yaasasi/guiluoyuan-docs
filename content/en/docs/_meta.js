@@ -1,5 +1,10 @@
 export default {
-  "contents": "Contents",
+  "contents": {
+    "title": "Contents",
+    "theme": {
+      "copyPage": false
+    }
+  },
   "treaty": "Convention & Declaration",
   "rules": "Community Rules",
   "list": "List",

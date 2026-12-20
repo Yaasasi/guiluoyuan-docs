@@ -1,26 +1,170 @@
 export default {
-  "2026-09-05": "2026-09-05",
-  "2026-06-01": "2026-06-01",
-  "2025-09-21": "2025-09-21",
-  "2025-07-20": "2025-07-20",
-  "2025-02-16": "2025-02-16",
-  "2025-01-01": "2025-01-01",
-  "2024-10-10": "2024-10-10",
-  "2024-10-01": "2024-10-01",
-  "2024-08-01": "2024-08-01",
-  "2024-06-28": "2024-06-28",
-  "2024-06-22": "2024-06-22",
-  "2024-05-31": "2024-05-31",
-  "2024-01-12": "2024-01-12",
-  "2023-10-01": "2023-10-01",
-  "2023-09-29": "2023-09-29",
-  "2023-06-16": "2023-06-16",
-  "2023-05-31": "2023-05-31",
-  "2023-04-07": "2023-04-07",
-  "2022-12-31": "2022-12-31",
-  "2022-12-17": "2022-12-17",
-  "2022-12-05": "2022-12-05",
-  "2022-06-22": "2022-06-22",
-  "2021-12-03": "2021-12-03",
-  "2021-11-30": "2021-11-30"
+  "2026-09-05": {
+    "title": "2026-09-05",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2026-06-01": {
+    "title": "2026-06-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2025-09-21": {
+    "title": "2025-09-21",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2025-07-20": {
+    "title": "2025-07-20",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2025-02-16": {
+    "title": "2025-02-16",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2025-01-01": {
+    "title": "2025-01-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-10-10": {
+    "title": "2024-10-10",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-10-01": {
+    "title": "2024-10-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-08-01": {
+    "title": "2024-08-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-06-28": {
+    "title": "2024-06-28",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-06-22": {
+    "title": "2024-06-22",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-05-31": {
+    "title": "2024-05-31",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2024-01-12": {
+    "title": "2024-01-12",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2023-10-01": {
+    "title": "2023-10-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2023-09-29": {
+    "title": "2023-09-29",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2023-06-16": {
+    "title": "2023-06-16",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2023-05-31": {
+    "title": "2023-05-31",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2023-04-07": {
+    "title": "2023-04-07",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2022-12-31": {
+    "title": "2022-12-31",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2022-12-17": {
+    "title": "2022-12-17",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2022-12-05": {
+    "title": "2022-12-05",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2022-06-22": {
+    "title": "2022-06-22",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2021-12-03": {
+    "title": "2021-12-03",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "2021-11-30": {
+    "title": "2021-11-30",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  }
 }
