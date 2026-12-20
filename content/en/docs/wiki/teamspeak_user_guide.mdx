@@ -3,11 +3,12 @@ title: TeamSpeak User Guide
 ---
 
 import { Callout } from 'nextra/components'
+import { Steps } from 'nextra/components'
 
 
 # TeamSpeak User Guide
 
-<Callout type="error" emoji="️🚫">
+<Callout type="error">
   This content is not available in your language. The following is available in Simplified Chinese.\
    ( ⓛ ω ⓛ &#42;)
 </Callout>
@@ -29,7 +30,7 @@ TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克�
 
 ### 安装客户端（TS6）
 
-<Callout emoji="⚡️">
+<Callout type="info">
   您可参照 TeamSpeak5 客户端使用指南，以设置 TeamSpeak6 客户端，各配置项并无太大变化。\
   屏幕共享功能目前仅限 TeamSpeak6 服务端配合 TeamSpeak6 客户端使用，[点击此处](ts3server:/ts.our.moe)一键加入我们提供的 TeamSpeak6 服务器，您也可以通过服务器地址加入：ts.our.moe 。
 </Callout>
@@ -38,12 +39,15 @@ TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克�
 
 | TeamSpeak6 | 版本 | 下载 |
 | :----: | :----: | :----: |
-| Windows x64 | V6.0.0-beta4 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta4/teamspeak-client.msi) |
-| MacOS ARM | V6.0.0-beta4 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta4/teamspeak-client-arm.dmg) |
-| MacOS Intel | V6.0.0-beta4 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta4/teamspeak-client-intel.dmg) |
-| Linux | V6.0.0-beta4 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta4/teamspeak-client.tar.gz) |
+| Windows x64 | V6.0.0-beta5.3 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.msi) |
+| MacOS ARM | V6.0.0-beta5.3 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-arm.dmg) |
+| MacOS Intel | V6.0.0-beta5.3 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-intel.dmg) |
+| Linux | V6.0.0-beta5.3 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.tar.gz) |
 
-### 安装客户端（TS5）
+### TeamSpeak5
+
+<Steps>
+#### 安装客户端（TS5）
 
 请根据您设备的系统环境下载所需 TeamSpeak5 客户端安装包，并安装 TeamSpeak5 客户端。
 
@@ -55,8 +59,8 @@ TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克�
 
 #### 注册 myTeamSpeak 账户
 
-<Callout emoji="⚡️">
-  强制要求：TeamSpeak5 客户端必须登录 myTeamSpeak 账户！\
+<Callout type="warning">
+  **强制要求**：TeamSpeak5 客户端必须登录 myTeamSpeak 账户！\
   请您依照本步骤注册 myTeamSpeak 账户，若您已经拥有 myTeamSpeak 账户则可跳过此步骤。\
   如果您无意注册 myTeamSpeak 账户，也可选择使用 TeamSpeak3 客户端，其无需 myTeamSpeak 账户也可使用。
 </Callout>
@@ -91,13 +95,17 @@ TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克�
 
 您可在客户端左上角的搜索框中键入域名（或 IP 地址），按下回车键以连接至服务器，也可以在主界面的完成连接服务器的操作，更多进阶操作欢迎您自行探索。
 
-<Callout emoji="⚡️">
+<Callout type="info">
   [点击此处](ts3server:/ts.our.moe)一键加入我们提供的 TeamSpeak 服务器，您也可以通过服务器地址加入：ts.our.moe 。
 </Callout>
 
    ![连接服务器](/images/docs/wiki/teamspeak_user_guide/join_server_ts5.png)
+</Steps>
 
-### 安装客户端（TS3）
+### TeamSpeak3
+
+<Steps>
+#### 安装客户端（TS3）
 
 请根据您设备的系统环境下载所需 TeamSpeak3 客户端安装包，并安装 TeamSpeak3 客户端。
 
@@ -109,15 +117,16 @@ TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克�
 
 #### 汉化客户端
 
-TeamSpeak 官方并不提供 TeamSpeak3 客户端的简体中文界面，如果您需要使用简体中文界面，请下载[中文语言包](https://github.com/VigorousPro/TS3-Translation_zh-CN/releases/download/snapshot/Chinese_Translation_zh-CN.ts3_translation)并安装即可。
+TeamSpeak 官方并不提供 TeamSpeak3 客户端的简体中文界面，如果您需要使用简体中文界面，请下载 [中文语言包](https://github.com/VigorousPro/TS3-Translation_zh-CN/releases/download/snapshot/Chinese_Translation_zh-CN.ts3_translation) 并安装即可。
 
 #### 连接服务器
 
 在您安装好 TeamSpeak3 客户端后，打开 Connections（连接）菜单，点击 Connect（连接）按钮，打开连接窗口。\
 填写您要连接的服务器地址，和您的用户名，点击 Connect（连接）按钮，即可连接至服务器。
 
-<Callout emoji="⚡️">
-  [点击此处](ts3server:/ts.our.moe)一键加入我们提供的 TeamSpeak 服务器，您也可以通过服务器地址加入：ts.our.moe 。
+<Callout type="info">
+  [**点击此处**](ts3server:/ts.our.moe) 一键加入我们提供的 TeamSpeak 服务器，您也可以通过服务器地址加入：ts.our.moe 。
 </Callout>
 
    ![连接服务器](/images/docs/wiki/teamspeak_user_guide/join_server.png)
+</Steps>

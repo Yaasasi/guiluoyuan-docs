@@ -90,7 +90,7 @@ export default async function RootLayout({ children, params }) {
           }}
           i18n={[
             { locale: 'en', name: 'English' },
-            { locale: 'zh', name: '中文' }
+            { locale: 'zh', name: '简体中文' }
           ]}
           lastUpdated={
             <LastUpdated>{isZh ? '最后更新于' : 'Last updated on'}</LastUpdated>
