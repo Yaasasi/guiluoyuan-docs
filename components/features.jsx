@@ -15,6 +15,12 @@ const featureTranslations = {
     'tutorials-guides': '帮助教程指南 ⚡',
     announcement: '社区公告通知 🪁',
     'publicity-list': '名单信息公示 📣'
+  },
+  'zh-HK': {
+    rulse: '社區協議規則 ✨',
+    'tutorials-guides': '幫助教程指南 ⚡',
+    announcement: '社區公告通知 🪁',
+    'publicity-list': '名單信息公示 📣'
   }
 }
 

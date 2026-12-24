@@ -30,9 +30,45 @@ export const viewport = {
   initialScale: 1
 }
 
+const UI_TEXT = {
+  en: {
+    searchPlaceholder: 'Search documentation…',
+    emptyResult: 'No results found.',
+    errorText: 'Failed to load search index.',
+    loading: 'Loading…',
+    editLink: 'Edit this page on GitHub',
+    tocTitle: 'On This Page',
+    backToTop: 'Scroll to top',
+    lastUpdated: 'Last updated on',
+    themeSwitch: { dark: 'Dark', light: 'Light', system: 'System' }
+  },
+  zh: {
+    searchPlaceholder: '搜索文档…',
+    emptyResult: '未找到相关结果。',
+    errorText: '加载搜索索引失败。',
+    loading: '加载中…',
+    editLink: '前往 GitHub 编辑此页',
+    tocTitle: '本页目录',
+    backToTop: '返回顶部',
+    lastUpdated: '最后更新于',
+    themeSwitch: { dark: '深色', light: '浅色', system: '跟随系统' }
+  },
+  'zh-HK': {
+    searchPlaceholder: '搜尋文件…',
+    emptyResult: '未找到相關結果。',
+    errorText: '載入搜尋索引失敗。',
+    loading: '載入中…',
+    editLink: '前往 GitHub 編輯此頁',
+    tocTitle: '本頁目錄',
+    backToTop: '返回頂部',
+    lastUpdated: '最後更新於',
+    themeSwitch: { dark: '深色', light: '淺色', system: '跟隨系統' }
+  }
+}
+
 export default async function RootLayout({ children, params }) {
   const { lang } = await params
-  const isZh = lang === 'zh'
+  const text = UI_TEXT[lang] ?? UI_TEXT.zh
   const pageMap = await getPageMap(`/${lang}`)
   const analyticsId = process.env.NEXT_PUBLIC_ANALYTICS_ID
 
@@ -44,10 +80,10 @@ export default async function RootLayout({ children, params }) {
   )
   const search = (
     <Search
-      placeholder={isZh ? '搜索文档…' : 'Search documentation…'}
-      emptyResult={isZh ? '未找到相关结果。' : 'No results found.'}
-      errorText={isZh ? '加载搜索索引失败。' : 'Failed to load search index.'}
-      loading={isZh ? '加载中…' : 'Loading…'}
+      placeholder={text.searchPlaceholder}
+      emptyResult={text.emptyResult}
+      errorText={text.errorText}
+      loading={text.loading}
     />
   )
 
@@ -80,27 +116,22 @@ export default async function RootLayout({ children, params }) {
           search={search}
           pageMap={pageMap}
           docsRepositoryBase="https://github.com/Yaasasi/guiluoyuan-docs/tree/1.0"
-          editLink={isZh ? '前往 GitHub 编辑此页' : 'Edit this page on GitHub'}
+          editLink={text.editLink}
           feedback={{ content: null }}
           navigation={false}
           sidebar={{ defaultMenuCollapseLevel: 1, toggleButton: true }}
           toc={{
             float: true,
-            title: isZh ? '本页目录' : 'On This Page',
-            backToTop: isZh ? '返回顶部' : 'Scroll to top'
+            title: text.tocTitle,
+            backToTop: text.backToTop
           }}
           i18n={[
             { locale: 'en', name: 'English' },
-            { locale: 'zh', name: '简体中文' }
+            { locale: 'zh', name: '简体中文' },
+            { locale: 'zh-HK', name: '繁體中文' }
           ]}
-          lastUpdated={
-            <LastUpdated>{isZh ? '最后更新于' : 'Last updated on'}</LastUpdated>
-          }
-          themeSwitch={
-            isZh
-              ? { dark: '深色', light: '浅色', system: '跟随系统' }
-              : { dark: 'Dark', light: 'Light', system: 'System' }
-          }
+          lastUpdated={<LastUpdated>{text.lastUpdated}</LastUpdated>}
+          themeSwitch={text.themeSwitch}
         >
           {children}
         </Layout>

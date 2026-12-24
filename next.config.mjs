@@ -16,7 +16,7 @@ const withNextra = nextra({
 export default withNextra({
   reactStrictMode: true,
   i18n: {
-    locales: ['en', 'zh'],
+    locales: ['en', 'zh', 'zh-HK'],
     defaultLocale: 'zh'
   },
   turbopack: {

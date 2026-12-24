@@ -7,7 +7,10 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "sync:zh-hk": "node scripts/sync-zh-hk.mjs",
+    "predev": "node scripts/sync-zh-hk.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-zh-hk.mjs",
     "build": "next build",
     "postbuild": "node scripts/postbuild.mjs",
     "start": "next start"
@@ -21,6 +24,7 @@
     "react-intersection-observer": "^11.0.1"
   },
   "devDependencies": {
+    "opencc-js": "^1.4.2",
     "pagefind": "^1.6.0"
   }
 }

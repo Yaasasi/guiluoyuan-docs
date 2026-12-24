@@ -13,6 +13,9 @@
 # nextra pagefind search index
 /public/_pagefind/
 
+# auto-generated Traditional Chinese (Hong Kong) content (synced from content/zh)
+/content/zh-HK/
+
 # production
 /build
 
