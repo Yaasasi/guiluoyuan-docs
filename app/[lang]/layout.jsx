@@ -3,6 +3,8 @@ import { Footer, LastUpdated, Layout, Navbar } from 'nextra-theme-docs'
 import { Banner, Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import Logo from '@/components/logo'
+import { WindowEffects } from '@/components/WindowEffects'
+import { NoticeDialog } from '@/components/NoticeDialog'
 import 'nextra-theme-docs/style.css'
 import '../style.css'
 
@@ -33,7 +35,7 @@ export const viewport = {
 const UI_TEXT = {
   en: {
     banner:
-      '🎉 Every passion, in time, finds its home. May the new year shine bright, with light still within your gaze and warmth still in your heart; across every field of life and passion you explore, may you gather a landscape uniquely your own.',
+      '🎉 Every passion, in time, finds its home. May the new year shine bright, with light still within your gaze and warmth still in your heart; across every field of life and passion you explore, may you gather a landscape uniquely your own. 🎉',
     searchPlaceholder: 'Search documentation…',
     emptyResult: 'No results found.',
     errorText: 'Failed to load search index.',
@@ -42,11 +44,13 @@ const UI_TEXT = {
     tocTitle: 'On This Page',
     backToTop: 'Scroll to top',
     lastUpdated: 'Last updated on',
-    themeSwitch: { dark: 'Dark', light: 'Light', system: 'System' }
+    themeSwitch: { dark: 'Dark', light: 'Light', system: 'System' },
+    dialogTitle: 'Happy New Year',
+    dialogConfirm: 'Got it'
   },
   zh: {
     banner:
-      '🎉 万千热爱，皆有归落之处。愿新岁常明，你眼眸之中依然有光、心间依旧满怀热忱；在生活与热爱的每一处原野上，都能收获属于自己的风景。',
+      '🎉 万千热爱，皆有归落之处。愿新岁常明，你眼眸之中依然有光、心间依旧满怀热忱；在生活与热爱的每一处原野上，都能收获属于自己的风景。🎉',
     searchPlaceholder: '搜索文档…',
     emptyResult: '未找到相关结果。',
     errorText: '加载搜索索引失败。',
@@ -55,11 +59,13 @@ const UI_TEXT = {
     tocTitle: '本页目录',
     backToTop: '返回顶部',
     lastUpdated: '最后更新于',
-    themeSwitch: { dark: '深色', light: '浅色', system: '跟随系统' }
+    themeSwitch: { dark: '深色', light: '浅色', system: '跟随系统' },
+    dialogTitle: '新年快乐',
+    dialogConfirm: '知道了'
   },
   'zh-HK': {
     banner:
-      '🎉 萬千熱愛，皆有歸落之處。願新歲常明，你眼眸之中依然有光、心間依舊滿懷熱忱；在生活與熱愛的每一處原野上，都能收穫屬於自己的風景。',
+      '🎉 萬千熱愛，皆有歸落之處。願新歲常明，你眼眸之中依然有光、心間依舊滿懷熱忱；在生活與熱愛的每一處原野上，都能收穫屬於自己的風景。🎉',
     searchPlaceholder: '搜尋文件…',
     emptyResult: '未找到相關結果。',
     errorText: '載入搜尋索引失敗。',
@@ -68,7 +74,9 @@ const UI_TEXT = {
     tocTitle: '本頁目錄',
     backToTop: '返回頂部',
     lastUpdated: '最後更新於',
-    themeSwitch: { dark: '深色', light: '淺色', system: '跟隨系統' }
+    themeSwitch: { dark: '深色', light: '淺色', system: '跟隨系統' },
+    dialogTitle: '新年快樂',
+    dialogConfirm: '知道了'
   }
 }
 
@@ -78,7 +86,7 @@ export default async function RootLayout({ children, params }) {
   const pageMap = await getPageMap(`/${lang}`)
   const analyticsId = process.env.NEXT_PUBLIC_ANALYTICS_ID
 
-  const banner = <Banner storageKey="new-year-2027">{text.banner}</Banner>
+  // const banner = <Banner storageKey="new-year-2027">{text.banner}</Banner>
   const navbar = <Navbar logo={<Logo />} logoLink={`/${lang}`} />
   const footer = (
     <Footer>
@@ -118,7 +126,7 @@ export default async function RootLayout({ children, params }) {
           </>
         )}
         <Layout
-          banner={banner}
+          // banner={banner}
           navbar={navbar}
           footer={footer}
           search={search}
@@ -143,6 +151,13 @@ export default async function RootLayout({ children, params }) {
         >
           {children}
         </Layout>
+        <WindowEffects />
+        <NoticeDialog
+          storageKey="new-year-dialog-2027"
+          title={text.dialogTitle}
+          content={text.banner}
+          confirmText={text.dialogConfirm}
+        />
       </body>
     </html>
   )
