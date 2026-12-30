@@ -287,7 +287,12 @@ h1.font-extrabold {
   background: transparent;
   color: rgb(107 114 128);
   cursor: pointer;
+  outline: none;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.notice-dialog-close:focus {
+  outline: none;
 }
 
 .notice-dialog-close:hover {
@@ -303,6 +308,7 @@ h1.font-extrabold {
   margin: 0 0 1.35rem;
   font-size: 0.95rem;
   line-height: 1.75;
+  white-space: pre-line;
   color: rgb(55 65 81);
 }
 

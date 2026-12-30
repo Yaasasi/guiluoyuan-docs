@@ -82,6 +82,7 @@ export function NoticeDialog({
           <button
             type="button"
             className="notice-dialog-btn"
+            autoFocus
             onClick={handleClose}
           >
             {confirmText}

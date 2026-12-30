@@ -35,7 +35,7 @@ export const viewport = {
 const UI_TEXT = {
   en: {
     banner:
-      '🎉 Every passion, in time, finds its home. May the new year shine bright, with light still within your gaze and warmth still in your heart; across every field of life and passion you explore, may you gather a landscape uniquely your own. 🎉',
+      '🎉 Every passion, in time, finds its home. 🎉\nMay the new year shine bright, with light still within your gaze and warmth still in your heart;\nAcross every field of life and passion you explore, may you gather a landscape uniquely your own.',
     searchPlaceholder: 'Search documentation…',
     emptyResult: 'No results found.',
     errorText: 'Failed to load search index.',
@@ -50,7 +50,7 @@ const UI_TEXT = {
   },
   zh: {
     banner:
-      '🎉 万千热爱，皆有归落之处。愿新岁常明，你眼眸之中依然有光、心间依旧满怀热忱；在生活与热爱的每一处原野上，都能收获属于自己的风景。🎉',
+      '🎉 万千热爱，皆有归落之处。🎉\n愿新岁常明，你眼眸之中依然有光、心间依旧满怀热忱；\n在生活与热爱的每一处原野上，都能收获属于自己的风景。',
     searchPlaceholder: '搜索文档…',
     emptyResult: '未找到相关结果。',
     errorText: '加载搜索索引失败。',
@@ -65,7 +65,7 @@ const UI_TEXT = {
   },
   'zh-HK': {
     banner:
-      '🎉 萬千熱愛，皆有歸落之處。願新歲常明，你眼眸之中依然有光、心間依舊滿懷熱忱；在生活與熱愛的每一處原野上，都能收穫屬於自己的風景。🎉',
+      '🎉 萬千熱愛，皆有歸落之處。🎉\n願新歲常明，你眼眸之中依然有光、心間依舊滿懷熱忱；\n在生活與熱愛的每一處原野上，都能收穫屬於自己的風景。',
     searchPlaceholder: '搜尋文件…',
     emptyResult: '未找到相關結果。',
     errorText: '載入搜尋索引失敗。',
