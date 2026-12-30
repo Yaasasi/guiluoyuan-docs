@@ -1,4 +1,4 @@
-# 归落原 · Ourmoe (`www.our.moe`)
+# `www.our.moe`
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
@@ -104,13 +104,6 @@
 
 - 在 **Project Settings → Environment Variables** 中添加 `AFDIAN_USER_ID` 与 `AFDIAN_TOKEN` 以在每次构建时刷新赞助名单。
 - 若域名接入了 Cloudflare，建议将 **Browser Cache TTL** 设为 **Respect Existing Headers**，使字体与画廊图片的长缓存头生效。
-
-## 相关链接
-
-- 官方网站：[https://www.our.moe/](https://www.our.moe/)
-- 官方邮箱：`help@service.our.moe`
-- 哔哩哔哩：[@Yaasasi（UID:407689732）](https://space.bilibili.com/407689732)
-- 爱发电：[https://afdian.com/@Yaasasi](https://afdian.com/@Yaasasi)
 
 ## 许可协议
 
