@@ -208,26 +208,6 @@ h1.font-extrabold {
   color: rgb(147 197 253);
 }
 
-/* 无侧边栏页面（如首页）的右下角浮动切换按钮 */
-.effect-switch-floating {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 45;
-  padding: 0.2rem;
-  border-radius: 0.55rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
-
-.dark .effect-switch-floating {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(24, 24, 27, 0.85);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-}
-
 /* 居中模态对话框 */
 .notice-dialog {
   position: fixed;

@@ -1,4 +1,11 @@
 export default {
+  "2027-01-01": {
+    "title": "2027-01-01",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
   "2026-09-05": {
     "title": "2026-09-05",
     "theme": {
