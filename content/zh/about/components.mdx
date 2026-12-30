@@ -1,0 +1,229 @@
+---
+title: 文档组件使用指南
+---
+
+import { Bleed, Callout, Cards, FileTree, Steps, Tabs } from 'nextra/components'
+
+# 文档组件使用指南
+
+本页整理了本项目常用内置组件的引入方式、写法与实时预览示例，方便撰写文档和公告时直接复制使用。
+
+> 提示：`<Bleed>`、`<Callout>` 以及自定义组件 `<AfdianSponsors />`、`<Gallery />` 已在 `mdx-components.jsx` 中全局注册，无需手动 `import`；其他官方组件在文件顶部从 `nextra/components` 引入即可。
+
+---
+
+## 1. Callout 提示框
+
+用于强调提示、信息、警告或错误说明，支持 `default`、`info`、`warning`、`error` 四种类型。
+
+### 示例
+
+<Callout type="default">默认样式的提示框（`type="default"`）。</Callout>
+<Callout type="info">信息提示框（`type="info"`），适合补充说明。</Callout>
+<Callout type="warning">警告提示框（`type="warning"`），适合提醒注意事项。</Callout>
+<Callout type="error">错误 / 危险提示框（`type="error"`），适合重要警示。</Callout>
+
+### 用法
+
+```mdx
+import { Callout } from 'nextra/components'
+
+<Callout type="default">默认提示框内容。</Callout>
+<Callout type="info">信息提示框内容。</Callout>
+<Callout type="warning">警告提示框内容。</Callout>
+<Callout type="error">危险提示框内容。</Callout>
+```
+
+---
+
+## 2. Cards 卡片
+
+用于展示跳转入口或分组导航卡片，通过 `num` 控制每行显示的列数。
+
+### 示例
+
+<Cards num={2}>
+  <Cards.Card title="归落原 · 画廊" href="/gallery" arrow />
+  <Cards.Card title="中文文案排版指北" href="/about/chinese_copywriting_guidelines" arrow />
+</Cards>
+
+### 用法
+
+```mdx
+import { Cards } from 'nextra/components'
+
+<Cards num={2}>
+  <Cards.Card title="归落原 · 画廊" href="/gallery" arrow />
+  <Cards.Card title="中文文案排版指北" href="/about/chinese_copywriting_guidelines" arrow />
+</Cards>
+```
+
+---
+
+## 3. Steps 步骤
+
+将一组 Markdown 标题（`###`）渲染为带编号与连线的可视化步骤条。
+
+### 示例
+
+<Steps>
+
+### 编写文档
+
+在 `content/zh/` 或 `content/en/` 下创建 `.mdx` 文件。
+
+### 配置侧边栏
+
+在对应目录的 `_meta.js` 中添加页面标题与顺序。
+
+### 预览与发布
+
+运行 `pnpm dev` 本地预览，推送到 `1.0` 分支后自动部署。
+
+</Steps>
+
+### 用法
+
+```mdx
+import { Steps } from 'nextra/components'
+
+<Steps>
+
+### 第一步
+
+这里是第一步说明。
+
+### 第二步
+
+这里是第二步说明。
+
+</Steps>
+```
+
+---
+
+## 4. Tabs 标签页
+
+用于切换不同平台、版本或命令示例，支持通过 `items` 定义标签名称。
+
+### 示例
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+  <Tabs.Tab>
+    ```bash
+    pnpm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    npm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    yarn install
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### 用法
+
+````mdx
+import { Tabs } from 'nextra/components'
+
+<Tabs items={['pnpm', 'npm']}>
+  <Tabs.Tab>
+    ```bash
+    pnpm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    npm install
+    ```
+  </Tabs.Tab>
+</Tabs>
+````
+
+---
+
+## 5. FileTree 文件树
+
+用于直观展示项目目录结构。
+
+### 示例
+
+<FileTree>
+  <FileTree.Folder name="content" defaultOpen>
+    <FileTree.Folder name="zh" defaultOpen>
+      <FileTree.File name="index.mdx" />
+      <FileTree.File name="_meta.js" />
+    </FileTree.Folder>
+    <FileTree.Folder name="en">
+      <FileTree.File name="index.mdx" />
+    </FileTree.Folder>
+  </FileTree.Folder>
+</FileTree>
+
+### 用法
+
+```mdx
+import { FileTree } from 'nextra/components'
+
+<FileTree>
+  <FileTree.Folder name="content" defaultOpen>
+    <FileTree.File name="index.mdx" />
+    <FileTree.File name="_meta.js" />
+  </FileTree.Folder>
+</FileTree>
+```
+
+---
+
+## 6. Bleed 宽幅溢出容器
+
+让图片、表格或嵌入的 `iframe` 突破正文宽度限制。
+
+### 用法
+
+```mdx
+import { Bleed } from 'nextra/components'
+
+<Bleed>
+  宽幅内容，例如大型表格或图片
+</Bleed>
+```
+
+---
+
+## 7. 代码块
+
+内置代码高亮与一键复制按钮，可通过 `filename` 指定文件名、通过 `{行号}` 高亮指定行。
+
+### 示例
+
+```js filename="next.config.mjs" {2}
+export default {
+  reactStrictMode: true
+}
+```
+
+### 用法
+
+````mdx
+```js filename="example.js" {2}
+const greeting = 'Hello'
+console.log(greeting)
+```
+````
+
+---
+
+## 8. 自定义组件
+
+已在 `mdx-components.jsx` 中全局注册，直接在任意 `.mdx` 文件中调用即可：
+
+| 组件 | 用途 | 写法 |
+| --- | --- | --- |
+| `<AfdianSponsors />` | 渲染构建时同步的爱发电静态赞助名单 | `<AfdianSponsors />` |
+| `<Gallery />` | 渲染支持分类筛选与灯箱预览的画廊 | `<Gallery />` |

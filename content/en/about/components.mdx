@@ -1,0 +1,229 @@
+---
+title: Built-in Components Guide
+---
+
+import { Bleed, Callout, Cards, FileTree, Steps, Tabs } from 'nextra/components'
+
+# Built-in Components Guide
+
+This page collects the commonly used built-in components in this project, along with live previews and copy-ready examples for writing docs and announcements.
+
+> Note: `<Bleed>`, `<Callout>`, and the custom components `<AfdianSponsors />` and `<Gallery />` are registered globally in `mdx-components.jsx` and require no manual import. Other built-in components can be imported from `nextra/components`.
+
+---
+
+## 1. Callout
+
+Used to highlight tips, information, warnings, or errors. Supports `default`, `info`, `warning`, and `error`.
+
+### Preview
+
+<Callout type="default">Default callout (`type="default"`).</Callout>
+<Callout type="info">Info callout (`type="info"`) for helpful notes.</Callout>
+<Callout type="warning">Warning callout (`type="warning"`) for important reminders.</Callout>
+<Callout type="error">Error callout (`type="error"`) for critical alerts.</Callout>
+
+### Usage
+
+```mdx
+import { Callout } from 'nextra/components'
+
+<Callout type="default">Default callout content.</Callout>
+<Callout type="info">Info callout content.</Callout>
+<Callout type="warning">Warning callout content.</Callout>
+<Callout type="error">Error callout content.</Callout>
+```
+
+---
+
+## 2. Cards
+
+Used to display navigation links or grouped cards. Use `num` to control the number of columns per row.
+
+### Preview
+
+<Cards num={2}>
+  <Cards.Card title="Ourmoe · Gallery" href="/gallery" arrow />
+  <Cards.Card title="Chinese Copywriting Guidelines" href="/about/chinese_copywriting_guidelines" arrow />
+</Cards>
+
+### Usage
+
+```mdx
+import { Cards } from 'nextra/components'
+
+<Cards num={2}>
+  <Cards.Card title="Ourmoe · Gallery" href="/gallery" arrow />
+  <Cards.Card title="Chinese Copywriting Guidelines" href="/about/chinese_copywriting_guidelines" arrow />
+</Cards>
+```
+
+---
+
+## 3. Steps
+
+Turns a set of Markdown headings (`###`) into a numbered visual step-by-step guide.
+
+### Preview
+
+<Steps>
+
+### Write the Page
+
+Create an `.mdx` file under `content/zh/` or `content/en/`.
+
+### Update Navigation
+
+Add the page title and order in the folder's `_meta.js`.
+
+### Preview & Deploy
+
+Run `pnpm dev` locally, then push to `1.0` for automatic deployment.
+
+</Steps>
+
+### Usage
+
+```mdx
+import { Steps } from 'nextra/components'
+
+<Steps>
+
+### Step 1
+
+Description for step 1.
+
+### Step 2
+
+Description for step 2.
+
+</Steps>
+```
+
+---
+
+## 4. Tabs
+
+Used to switch between platforms, versions, or command examples.
+
+### Preview
+
+<Tabs items={['pnpm', 'npm', 'yarn']}>
+  <Tabs.Tab>
+    ```bash
+    pnpm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    npm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    yarn install
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+### Usage
+
+````mdx
+import { Tabs } from 'nextra/components'
+
+<Tabs items={['pnpm', 'npm']}>
+  <Tabs.Tab>
+    ```bash
+    pnpm install
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```bash
+    npm install
+    ```
+  </Tabs.Tab>
+</Tabs>
+````
+
+---
+
+## 5. FileTree
+
+Displays directory structures cleanly.
+
+### Preview
+
+<FileTree>
+  <FileTree.Folder name="content" defaultOpen>
+    <FileTree.Folder name="zh" defaultOpen>
+      <FileTree.File name="index.mdx" />
+      <FileTree.File name="_meta.js" />
+    </FileTree.Folder>
+    <FileTree.Folder name="en">
+      <FileTree.File name="index.mdx" />
+    </FileTree.Folder>
+  </FileTree.Folder>
+</FileTree>
+
+### Usage
+
+```mdx
+import { FileTree } from 'nextra/components'
+
+<FileTree>
+  <FileTree.Folder name="content" defaultOpen>
+    <FileTree.File name="index.mdx" />
+    <FileTree.File name="_meta.js" />
+  </FileTree.Folder>
+</FileTree>
+```
+
+---
+
+## 6. Bleed
+
+Allows images, tables, or embedded `iframe` elements to extend beyond the default content width.
+
+### Usage
+
+```mdx
+import { Bleed } from 'nextra/components'
+
+<Bleed>
+  Wide content such as a large table or image
+</Bleed>
+```
+
+---
+
+## 7. Code Blocks
+
+Built-in syntax highlighting, copy buttons, `filename` labels, and line highlighting (`{line}`).
+
+### Preview
+
+```js filename="next.config.mjs" {2}
+export default {
+  reactStrictMode: true
+}
+```
+
+### Usage
+
+````mdx
+```js filename="example.js" {2}
+const greeting = 'Hello'
+console.log(greeting)
+```
+````
+
+---
+
+## 8. Project Custom Components
+
+Registered globally in `mdx-components.jsx` and ready to use inside any `.mdx` file:
+
+| Component | Purpose | Usage |
+| --- | --- | --- |
+| `<AfdianSponsors />` | Renders the build-time static Afdian sponsor list | `<AfdianSponsors />` |
+| `<Gallery />` | Renders the filterable gallery with lightbox viewer | `<Gallery />` |

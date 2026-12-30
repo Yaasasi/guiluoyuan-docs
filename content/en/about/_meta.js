@@ -12,5 +12,19 @@ export default {
       "copyPage": false,
       "timestamp": false
     }
+  },
+  "chinese_copywriting_guidelines": {
+    "title": "Chinese Copywriting Guidelines",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
+  "components": {
+    "title": "Built-in Components Guide",
+    "theme": {
+      "copyPage": false,
+      "timestamp": false
+    }
   }
 }
