@@ -336,3 +336,298 @@ h1.font-extrabold {
 .notice-dialog-btn:hover {
   background: #1d4ed8;
 }
+
+/* 画廊与灯箱预览 */
+article:has(.gallery-container) h1,
+article:has(.gallery-container) p {
+  text-align: center;
+}
+
+.gallery-card p,
+.gallery-lightbox p {
+  text-align: left;
+}
+
+.gallery-container {
+  margin-top: 1.5rem;
+  width: min(1480px, calc(100vw - 4rem));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.gallery-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+  color: rgb(55 65 81);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gallery-filter-btn:hover {
+  background: rgba(128, 128, 128, 0.12);
+  color: rgb(17 24 39);
+}
+
+.gallery-filter-btn.is-active {
+  background: rgb(17 24 39);
+  border-color: rgb(17 24 39);
+  color: #fff;
+}
+
+.dark .gallery-filter-btn {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(24, 24, 27, 0.72);
+  color: rgb(209 213 219);
+}
+
+.dark .gallery-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.dark .gallery-filter-btn.is-active {
+  background: rgb(243 244 246);
+  border-color: rgb(243 244 246);
+  color: rgb(17 24 39);
+}
+
+.gallery-filter-count {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.gallery-empty {
+  padding: 3rem 0;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1279px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery-container {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.dark .gallery-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(24, 24, 27, 0.78);
+}
+
+.dark .gallery-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.gallery-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.gallery-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.gallery-card:hover .gallery-card-media img {
+  transform: scale(1.04);
+}
+
+.gallery-card-meta {
+  padding: 0.75rem 0.85rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gallery-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: rgb(17 24 39);
+  line-height: 1.35;
+}
+
+.dark .gallery-card-title {
+  color: rgb(243 244 246);
+}
+
+.gallery-card-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: rgb(107 114 128);
+}
+
+.dark .gallery-card-sub {
+  color: rgb(156 163 175);
+}
+
+.gallery-card-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgb(75 85 99);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dark .gallery-card-desc {
+  color: rgb(209 213 219);
+}
+
+/* 极简灯箱预览：紧贴图片尺寸，无黑边与多余浮层按钮 */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow: visible;
+  outline: none;
+}
+
+.gallery-lightbox:focus,
+.gallery-lightbox:focus-visible {
+  outline: none;
+}
+
+.gallery-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.gallery-lightbox-shell {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: rgba(24, 24, 27, 0.96);
+  color: rgb(243 244 246);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-lightbox-img {
+  display: block;
+  max-width: min(1040px, calc(100vw - 2rem));
+  max-height: calc(100vh - 8rem);
+  width: auto;
+  height: auto;
+  cursor: pointer;
+}
+
+.gallery-lightbox-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+}
+
+.gallery-lightbox-text {
+  min-width: 0;
+}
+
+.gallery-lightbox-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.gallery-lightbox-desc {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: rgb(209 213 219);
+}
+
+.gallery-lightbox-counter {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: rgb(156 163 175);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

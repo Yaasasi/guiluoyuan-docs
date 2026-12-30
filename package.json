@@ -8,9 +8,10 @@
   },
   "scripts": {
     "sync:zh-hk": "node scripts/sync-zh-hk.mjs",
-    "predev": "node scripts/sync-zh-hk.mjs",
+    "optimize:gallery": "node scripts/optimize-gallery.mjs",
+    "predev": "node scripts/optimize-gallery.mjs && node scripts/sync-zh-hk.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-zh-hk.mjs",
+    "prebuild": "node scripts/optimize-gallery.mjs && node scripts/sync-zh-hk.mjs",
     "build": "next build",
     "postbuild": "node scripts/postbuild.mjs",
     "start": "next start"
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "opencc-js": "^1.4.2",
-    "pagefind": "^1.6.0"
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6"
   }
 }

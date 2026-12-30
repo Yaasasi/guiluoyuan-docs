@@ -18,6 +18,18 @@ export default {
     "title": "Docs",
     "type": "page"
   },
+  "gallery": {
+    "title": "Gallery",
+    "type": "page",
+    "theme": {
+      "sidebar": false,
+      "toc": false,
+      "breadcrumb": false,
+      "pagination": false,
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
   "link": {
     "title": "Link",
     "type": "page"

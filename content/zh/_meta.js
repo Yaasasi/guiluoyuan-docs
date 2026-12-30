@@ -18,6 +18,18 @@ export default {
     "title": "文档",
     "type": "page"
   },
+  "gallery": {
+    "title": "画廊",
+    "type": "page",
+    "theme": {
+      "sidebar": false,
+      "toc": false,
+      "breadcrumb": false,
+      "pagination": false,
+      "copyPage": false,
+      "timestamp": false
+    }
+  },
   "link": {
     "title": "链接",
     "type": "page"
