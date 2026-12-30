@@ -2,16 +2,17 @@
   "name": "ourmoe-docs",
   "version": "1.0.0",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "engines": {
     "node": ">=20.9.0"
   },
   "scripts": {
     "sync:zh-hk": "node scripts/sync-zh-hk.mjs",
+    "sync:sponsors": "node scripts/sync-sponsors.mjs",
     "optimize:gallery": "node scripts/optimize-gallery.mjs",
     "predev": "node scripts/optimize-gallery.mjs && node scripts/sync-zh-hk.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/optimize-gallery.mjs && node scripts/sync-zh-hk.mjs",
+    "prebuild": "node scripts/sync-sponsors.mjs && node scripts/optimize-gallery.mjs && node scripts/sync-zh-hk.mjs",
     "build": "next build",
     "postbuild": "node scripts/postbuild.mjs",
     "start": "next start"

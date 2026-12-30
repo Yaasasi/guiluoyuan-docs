@@ -1,10 +1,27 @@
 import crypto from 'node:crypto'
-import { NextResponse } from 'next/server'
-
-export const revalidate = 3600
+import fs from 'node:fs'
+import path from 'node:path'
 
 const AFDIAN_API_URL = 'https://afdian.com/api/open/query-sponsor'
+const OUT_FILE = path.resolve('data/sponsors.json')
 const MAX_PAGES = 20
+
+function loadLocalEnv() {
+  const envPath = path.resolve('.env.local')
+  if (!fs.existsSync(envPath)) return
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/)
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const idx = line.indexOf('=')
+    if (idx <= 0) continue
+    const key = line.slice(0, idx).trim()
+    const val = line.slice(idx + 1).trim()
+    if (!process.env[key]) {
+      process.env[key] = val
+    }
+  }
+}
 
 function createSign({ token, userId, paramsStr, ts }) {
   const raw = `${token}params${paramsStr}ts${ts}user_id${userId}`
@@ -18,16 +35,13 @@ async function fetchSponsorPage({ userId, token, page }) {
 
   const res = await fetch(AFDIAN_API_URL, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       user_id: userId,
       params: paramsStr,
       ts,
       sign
-    }),
-    next: { revalidate }
+    })
   })
 
   if (!res.ok) {
@@ -42,19 +56,20 @@ async function fetchSponsorPage({ userId, token, page }) {
   return json.data || {}
 }
 
-export async function GET() {
+async function main() {
+  loadLocalEnv()
   const userId = process.env.AFDIAN_USER_ID?.trim()
   const token = process.env.AFDIAN_TOKEN?.trim()
 
   if (!userId || !token) {
-    return NextResponse.json(
-      {
-        configured: false,
-        sponsors: [],
-        message: 'Missing AFDIAN_USER_ID or AFDIAN_TOKEN environment variables.'
-      },
-      { status: 200 }
-    )
+    if (fs.existsSync(OUT_FILE)) {
+      console.log('[sync-sponsors] Missing AFDIAN credentials; keeping existing data/sponsors.json.')
+    } else {
+      fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true })
+      fs.writeFileSync(OUT_FILE, '[]\n', 'utf8')
+      console.log('[sync-sponsors] Missing AFDIAN credentials; wrote empty data/sponsors.json.')
+    }
+    return
   }
 
   try {
@@ -97,7 +112,7 @@ export async function GET() {
       })
     }
 
-    // 服务端按累计赞助金额降序排列（金额相同时按首次赞助时间从早到晚）
+    // 仅在构建时按累计赞助金额降序排列（金额相同时按首次赞助时间从早到晚）
     sponsors.sort((a, b) => {
       if (b._amount !== a._amount) return b._amount - a._amount
       return a._firstPayTime - b._firstPayTime
@@ -109,28 +124,18 @@ export async function GET() {
       avatar
     }))
 
-    return NextResponse.json(
-      {
-        configured: true,
-        total: Number(firstPage.total_count) || publicSponsors.length,
-        sponsors: publicSponsors
-      },
-      {
-        status: 200,
-        headers: {
-          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400'
-        }
-      }
-    )
+    fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true })
+    fs.writeFileSync(OUT_FILE, `${JSON.stringify(publicSponsors, null, 2)}\n`, 'utf8')
+    console.log(`[sync-sponsors] Saved ${publicSponsors.length} sponsors to data/sponsors.json.`)
   } catch (error) {
-    console.error('[api/sponsors] Failed to fetch Afdian sponsors:', error)
-    return NextResponse.json(
-      {
-        configured: true,
-        sponsors: [],
-        error: 'Failed to load sponsor list from Afdian API.'
-      },
-      { status: 502 }
-    )
+    if (fs.existsSync(OUT_FILE)) {
+      console.warn(`[sync-sponsors] Fetch failed (${error.message}); keeping existing data/sponsors.json.`)
+    } else {
+      fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true })
+      fs.writeFileSync(OUT_FILE, '[]\n', 'utf8')
+      console.warn(`[sync-sponsors] Fetch failed (${error.message}); wrote empty data/sponsors.json.`)
+    }
   }
 }
+
+main()
