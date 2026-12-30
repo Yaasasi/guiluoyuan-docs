@@ -134,10 +134,6 @@ h1.font-extrabold {
   color: rgb(17 24 39);
 }
 
-.effect-switch-btn.is-active {
-  color: rgb(37 99 235);
-}
-
 .dark .effect-switch-btn {
   color: rgb(156 163 175);
 }
@@ -145,10 +141,6 @@ h1.font-extrabold {
 .dark .effect-switch-btn:hover {
   background: rgba(255, 255, 255, 0.1);
   color: rgb(243 244 246);
-}
-
-.dark .effect-switch-btn.is-active {
-  color: rgb(147 197 253);
 }
 
 .effect-switch-menu {
