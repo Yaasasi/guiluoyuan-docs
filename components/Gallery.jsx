@@ -6,16 +6,13 @@ import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/gallery'
 
 const UI_COPY = {
   zh: {
-    empty: '该分类下暂无图片。',
-    next: '点击切换下一张'
+    empty: '该分类下暂无图片。'
   },
   'zh-HK': {
-    empty: '該分類下暫無圖片。',
-    next: '點擊切換下一張'
+    empty: '該分類下暫無圖片。'
   },
   en: {
-    empty: 'No images in this category yet.',
-    next: 'Click for next image'
+    empty: 'No images in this category yet.'
   }
 }
 
@@ -87,10 +84,16 @@ export function Gallery() {
     setSelectedIndex(null)
   }
 
-  const handleNext = () => {
+  const handleImageClick = e => {
     if (filteredItems.length <= 1) return
+    const rect = e.currentTarget.getBoundingClientRect()
+    const isLeftHalf = e.clientX - rect.left < rect.width / 2
     setSelectedIndex(i =>
-      i === null ? null : (i + 1) % filteredItems.length
+      i === null
+        ? null
+        : isLeftHalf
+          ? (i - 1 + filteredItems.length) % filteredItems.length
+          : (i + 1) % filteredItems.length
     )
   }
 
@@ -173,8 +176,7 @@ export function Gallery() {
               src={currentItem.src}
               alt={getText(currentItem.title, locale)}
               className="gallery-lightbox-img"
-              onClick={handleNext}
-              title={filteredItems.length > 1 ? ui.next : undefined}
+              onClick={handleImageClick}
             />
             <div className="gallery-lightbox-caption">
               <div className="gallery-lightbox-text">

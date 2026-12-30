@@ -339,12 +339,12 @@ h1.font-extrabold {
 
 /* 画廊与灯箱预览 */
 article:has(.gallery-container) h1,
-article:has(.gallery-container) p {
+article:has(.gallery-container) p:not(.gallery-card-desc):not(.gallery-lightbox-desc) {
   text-align: center;
 }
 
-.gallery-card p,
-.gallery-lightbox p {
+.gallery-card-desc,
+.gallery-lightbox-desc {
   text-align: left;
 }
 
