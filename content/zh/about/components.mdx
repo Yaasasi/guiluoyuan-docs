@@ -2,15 +2,13 @@
 title: 文档组件使用指南
 ---
 
-import { Bleed, Callout, Cards, FileTree, Steps, Tabs } from 'nextra/components'
+import { Bleed, Callout, Cards, FileTree, Steps, Tabs, ImageZoom, Popup, Button } from 'nextra/components'
 
 # 文档组件使用指南
 
 本页整理了本项目常用内置组件的引入方式、写法与实时预览示例，方便撰写文档和公告时直接复制使用。
 
 > 提示：`<Bleed>`、`<Callout>` 以及自定义组件 `<AfdianSponsors />`、`<Gallery />` 已在 `mdx-components.jsx` 中全局注册，无需手动 `import`；其他官方组件在文件顶部从 `nextra/components` 引入即可。
-
----
 
 ## 1. Callout 提示框
 
@@ -34,8 +32,6 @@ import { Callout } from 'nextra/components'
 <Callout type="error">危险提示框内容。</Callout>
 ```
 
----
-
 ## 2. Cards 卡片
 
 用于展示跳转入口或分组导航卡片，通过 `num` 控制每行显示的列数。
@@ -57,8 +53,6 @@ import { Cards } from 'nextra/components'
   <Cards.Card title="中文文案排版指北" href="/about/chinese_copywriting_guidelines" arrow />
 </Cards>
 ```
-
----
 
 ## 3. Steps 步骤
 
@@ -99,8 +93,6 @@ import { Steps } from 'nextra/components'
 
 </Steps>
 ```
-
----
 
 ## 4. Tabs 标签页
 
@@ -145,8 +137,6 @@ import { Tabs } from 'nextra/components'
 </Tabs>
 ````
 
----
-
 ## 5. FileTree 文件树
 
 用于直观展示项目目录结构。
@@ -178,8 +168,6 @@ import { FileTree } from 'nextra/components'
 </FileTree>
 ```
 
----
-
 ## 6. Bleed 宽幅溢出容器
 
 让图片、表格或嵌入的 `iframe` 突破正文宽度限制。
@@ -193,8 +181,6 @@ import { Bleed } from 'nextra/components'
   宽幅内容，例如大型表格或图片
 </Bleed>
 ```
-
----
 
 ## 7. 代码块
 
@@ -217,9 +203,163 @@ console.log(greeting)
 ```
 ````
 
----
+## 8. Details / Summary 折叠面板
 
-## 8. 自定义组件
+自动增强原生 `<details>` 与 `<summary>` 标签，内置平滑展开/收起动画、旋转箭头与锚点自动展开功能，**无需手动 `import`**，非常适合用于编写常见问题（FAQ）。
+
+### 示例
+
+<details>
+  <summary>这个折叠面板需要手动引入组件吗？</summary>
+  不需要，直接在 `.mdx` 文件中书写 `<details>` 与 `<summary>` 即可自动启用 Nextra 的动画与样式。
+</details>
+
+<details open>
+  <summary>如何让折叠面板默认展开？</summary>
+  在 `<details>` 标签上添加 `open` 属性即可默认展开。
+</details>
+
+### 用法
+
+```mdx
+<details>
+  <summary>这里是问题标题</summary>
+  这里是展开后的详细回答内容，支持 **Markdown** 语法。
+</details>
+
+<details open>
+  <summary>默认展开的问题</summary>
+  添加 `open` 属性即可在页面加载时默认展开。
+</details>
+```
+
+## 9. ImageZoom 图片放大
+
+点击文档图片即可弹出大图预览，适合截图、教程配图等需要看清细节的场景。
+
+### 示例
+
+<ImageZoom src="/images/gallery/original/sixth/01-hilltop-castle.webp" alt="山巅城堡与白翼" width={480} height={270} />
+
+### 用法
+
+```mdx
+import { ImageZoom } from 'nextra/components'
+
+<ImageZoom src="/images/example.webp" alt="图片描述" width={600} height={338} />
+```
+
+## 10. Popup 弹出浮层
+
+基于 `@headlessui/react` `Popover` 封装，点击按钮弹出轻量悬浮面板。
+
+### 示例
+
+<Popup>
+  <Popup.Button>点击展开浮层</Popup.Button>
+  <Popup.Panel>
+    这里是弹出的悬浮面板内容。
+  </Popup.Panel>
+</Popup>
+
+### 用法
+
+```mdx
+import { Popup } from 'nextra/components'
+
+<Popup>
+  <Popup.Button>点击展开浮层</Popup.Button>
+  <Popup.Panel>
+    这里是弹出的悬浮面板内容。
+  </Popup.Panel>
+</Popup>
+```
+
+## 11. Button 按钮
+
+内置的简洁按钮组件，自动适配浅色与深色主题。
+
+### 示例
+
+<Button variant="outline">Outline 按钮</Button>
+
+### 用法
+
+```mdx
+import { Button } from 'nextra/components'
+
+<Button variant="outline">点击按钮</Button>
+```
+
+## 12. Collapse 受控折叠容器
+
+与 `<details>` 类似，但由 React `isOpen` 状态受控，适合在自定义客户端组件中使用。
+
+### 用法
+
+```jsx
+import { useState } from 'react'
+import { Collapse } from 'nextra/components'
+
+export function Example() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button onClick={() => setOpen(v => !v)}>切换</button>
+      <Collapse isOpen={open}>展开后的内容</Collapse>
+    </>
+  )
+}
+```
+
+## 13. Table 表格
+
+Markdown 表格会自动使用内置样式，支持居中、左对齐、右对齐。
+
+### 示例
+
+| 左对齐 | 居中对齐 | 右对齐 |
+| :--- | :---: | ---: |
+| 文本 A | 文本 B | 100 |
+| 文本 C | 文本 D | 200 |
+
+### 用法
+
+```markdown
+| 左对齐 | 居中对齐 | 右对齐 |
+| :--- | :---: | ---: |
+| 文本 A | 文本 B | 100 |
+```
+
+## 14. Mermaid 图表
+
+在 Markdown 代码块中使用 `mermaid` 语言即可绘制流程图、时序图等（需项目启用 Mermaid 支持）。
+
+### 用法
+
+````markdown
+```mermaid
+flowchart LR
+  A[访问首页] --> B[阅读文档]
+  B --> C[浏览画廊]
+```
+````
+
+## 15. MathJax 数学公式
+
+用于渲染 LaTeX 数学公式，需要时可在页面中引入 `MathJaxContext` 与 `MathJax`。
+
+### 用法
+
+```mdx
+import { MathJax, MathJaxContext } from 'nextra/components'
+
+<MathJaxContext>
+  <MathJax>{"\\(E = mc^2\\)"}</MathJax>
+</MathJaxContext>
+```
+
+## 16. 自定义组件
 
 已在 `mdx-components.jsx` 中全局注册，直接在任意 `.mdx` 文件中调用即可：
 

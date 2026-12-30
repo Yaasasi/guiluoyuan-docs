@@ -2,15 +2,13 @@
 title: Built-in Components Guide
 ---
 
-import { Bleed, Callout, Cards, FileTree, Steps, Tabs } from 'nextra/components'
+import { Bleed, Callout, Cards, FileTree, Steps, Tabs, ImageZoom, Popup, Button } from 'nextra/components'
 
 # Built-in Components Guide
 
 This page collects the commonly used built-in components in this project, along with live previews and copy-ready examples for writing docs and announcements.
 
 > Note: `<Bleed>`, `<Callout>`, and the custom components `<AfdianSponsors />` and `<Gallery />` are registered globally in `mdx-components.jsx` and require no manual import. Other built-in components can be imported from `nextra/components`.
-
----
 
 ## 1. Callout
 
@@ -34,8 +32,6 @@ import { Callout } from 'nextra/components'
 <Callout type="error">Error callout content.</Callout>
 ```
 
----
-
 ## 2. Cards
 
 Used to display navigation links or grouped cards. Use `num` to control the number of columns per row.
@@ -57,8 +53,6 @@ import { Cards } from 'nextra/components'
   <Cards.Card title="Chinese Copywriting Guidelines" href="/about/chinese_copywriting_guidelines" arrow />
 </Cards>
 ```
-
----
 
 ## 3. Steps
 
@@ -99,8 +93,6 @@ Description for step 2.
 
 </Steps>
 ```
-
----
 
 ## 4. Tabs
 
@@ -145,8 +137,6 @@ import { Tabs } from 'nextra/components'
 </Tabs>
 ````
 
----
-
 ## 5. FileTree
 
 Displays directory structures cleanly.
@@ -178,8 +168,6 @@ import { FileTree } from 'nextra/components'
 </FileTree>
 ```
 
----
-
 ## 6. Bleed
 
 Allows images, tables, or embedded `iframe` elements to extend beyond the default content width.
@@ -193,8 +181,6 @@ import { Bleed } from 'nextra/components'
   Wide content such as a large table or image
 </Bleed>
 ```
-
----
 
 ## 7. Code Blocks
 
@@ -217,13 +203,167 @@ console.log(greeting)
 ```
 ````
 
----
+## 8. Details / Summary Accordion
 
-## 8. Project Custom Components
+Automatically enhances native `<details>` and `<summary>` tags with smooth collapse animations, a rotating chevron, and automatic expansion for hash links — **no manual `import` required**. Ideal for FAQs.
+
+### Preview
+
+<details>
+  <summary>Do I need to import a component for this accordion?</summary>
+  No. Simply write `<details>` and `<summary>` in any `.mdx` file and Nextra automatically applies the styling and animation.
+</details>
+
+<details open>
+  <summary>How do I make an item expanded by default?</summary>
+  Add the `open` attribute to the `<details>` tag.
+</details>
+
+### Usage
+
+```mdx
+<details>
+  <summary>Question title</summary>
+  Detailed answer content with full **Markdown** support.
+</details>
+
+<details open>
+  <summary>Expanded by default</summary>
+  Add the `open` attribute to expand this section on page load.
+</details>
+```
+
+## 9. ImageZoom
+
+Click an image to zoom in and view details — ideal for screenshots and tutorials.
+
+### Preview
+
+<ImageZoom src="/images/gallery/original/sixth/01-hilltop-castle.webp" alt="Hilltop Castle & White Wings" width={480} height={270} />
+
+### Usage
+
+```mdx
+import { ImageZoom } from 'nextra/components'
+
+<ImageZoom src="/images/example.webp" alt="Image description" width={600} height={338} />
+```
+
+## 10. Popup
+
+A lightweight click-triggered floating panel built on `@headlessui/react` `Popover`.
+
+### Preview
+
+<Popup>
+  <Popup.Button>Click to open popup</Popup.Button>
+  <Popup.Panel>
+    Floating panel content goes here.
+  </Popup.Panel>
+</Popup>
+
+### Usage
+
+```mdx
+import { Popup } from 'nextra/components'
+
+<Popup>
+  <Popup.Button>Click to open popup</Popup.Button>
+  <Popup.Panel>
+    Floating panel content goes here.
+  </Popup.Panel>
+</Popup>
+```
+
+## 11. Button
+
+A built-in button component with automatic light/dark theme styling.
+
+### Preview
+
+<Button variant="outline">Outline Button</Button>
+
+### Usage
+
+```mdx
+import { Button } from 'nextra/components'
+
+<Button variant="outline">Click me</Button>
+```
+
+## 12. Collapse
+
+A controlled collapsible container driven by a React `isOpen` prop, useful inside custom client components.
+
+### Usage
+
+```jsx
+import { useState } from 'react'
+import { Collapse } from 'nextra/components'
+
+export function Example() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button onClick={() => setOpen(v => !v)}>Toggle</button>
+      <Collapse isOpen={open}>Expanded content</Collapse>
+    </>
+  )
+}
+```
+
+## 13. Table
+
+Standard Markdown tables automatically use the styled table component with alignment support.
+
+### Preview
+
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Item A | Item B | 100 |
+| Item C | Item D | 200 |
+
+### Usage
+
+```markdown
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Item A | Item B | 100 |
+```
+
+## 14. Mermaid Diagrams
+
+Render flowcharts, sequence diagrams, and more using fenced `mermaid` code blocks.
+
+### Usage
+
+````markdown
+```mermaid
+flowchart LR
+  A[Visit Home] --> B[Read Docs]
+  B --> C[Browse Gallery]
+```
+````
+
+## 15. MathJax Formulas
+
+Render LaTeX math formulas with `MathJaxContext` and `MathJax` when needed.
+
+### Usage
+
+```mdx
+import { MathJax, MathJaxContext } from 'nextra/components'
+
+<MathJaxContext>
+  <MathJax>{"\\(E = mc^2\\)"}</MathJax>
+</MathJaxContext>
+```
+
+## 16. Project Custom Components
 
 Registered globally in `mdx-components.jsx` and ready to use inside any `.mdx` file:
 
 | Component | Purpose | Usage |
 | --- | --- | --- |
 | `<AfdianSponsors />` | Renders the build-time static Afdian sponsor list | `<AfdianSponsors />` |
-| `<Gallery />` | Renders the filterable gallery with lightbox viewer | `<Gallery />` |
+| `<Gallery />` | Renders the filterable gallery with a lightbox viewer | `<Gallery />` |
