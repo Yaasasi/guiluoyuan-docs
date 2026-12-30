@@ -454,6 +454,20 @@ article:has(.gallery-container) p:not(.gallery-card-desc):not(.gallery-lightbox-
   }
 }
 
+/* 页脚 Slogan */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-footer-slogan {
+  font-size: 0.9rem;
+  opacity: 0.78;
+}
+
 .gallery-card {
   display: flex;
   flex-direction: column;

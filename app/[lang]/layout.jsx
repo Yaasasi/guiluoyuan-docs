@@ -46,7 +46,8 @@ const UI_TEXT = {
     lastUpdated: 'Last updated on',
     themeSwitch: { dark: 'Dark', light: 'Light', system: 'System' },
     dialogTitle: 'Happy New Year',
-    dialogConfirm: 'Got it'
+    dialogConfirm: 'Got it',
+    slogan: 'Every passion finds its home.'
   },
   zh: {
     banner:
@@ -61,7 +62,8 @@ const UI_TEXT = {
     lastUpdated: '最后更新于',
     themeSwitch: { dark: '深色', light: '浅色', system: '跟随系统' },
     dialogTitle: '新年快乐',
-    dialogConfirm: '知道了'
+    dialogConfirm: '知道了',
+    slogan: '万千热爱，皆有归落之处。'
   },
   'zh-HK': {
     banner:
@@ -76,7 +78,8 @@ const UI_TEXT = {
     lastUpdated: '最後更新於',
     themeSwitch: { dark: '深色', light: '淺色', system: '跟隨系統' },
     dialogTitle: '新年快樂',
-    dialogConfirm: '知道了'
+    dialogConfirm: '知道了',
+    slogan: '萬千熱愛，皆有歸落之處。'
   }
 }
 
@@ -89,8 +92,9 @@ export default async function RootLayout({ children, params }) {
   // const banner = <Banner storageKey="new-year-2027">{text.banner}</Banner>
   const navbar = <Navbar logo={<Logo />} logoLink={`/${lang}`} />
   const footer = (
-    <Footer>
-      Copyright © Ourmoe Creativity Team 2018-{new Date().getFullYear()}
+    <Footer className="site-footer">
+      <span>Copyright © Ourmoe Creativity Team 2018-{new Date().getFullYear()}</span>
+      <span className="site-footer-slogan">{text.slogan}</span>
     </Footer>
   )
   const search = (
