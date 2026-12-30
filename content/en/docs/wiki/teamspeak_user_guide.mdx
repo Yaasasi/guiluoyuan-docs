@@ -8,156 +8,152 @@ import { Steps } from 'nextra/components'
 
 # TeamSpeak User Guide
 
-<Callout type="error">
-  This content is not available in your language. The following is available in Simplified Chinese.\
-   ( ⓛ ω ⓛ &#42;)
-</Callout>
 
-## 前言
+## Preface
 
-TeamSpeak 是一款 VoIP 语言通话软件，使用者可以用耳机和麦克风，通过客户端软件连线到指定的服务器，与在服务器内频道的其他使用者进行通话。是一种很像电话会议的方式。 通常 TeamSpeak 的使用者大多为多人连线游戏的玩家，与同队伍的玩家进行通讯。在游戏的对战方面，具有低内存占用、低延迟、高清晰度、高可靠性等优点，是一种非常好的游戏交流方式。
+TeamSpeak is a VoIP voice communication application that lets users connect to a dedicated server via a client using a headset and microphone, and talk with others in channels—much like a conference call. It is widely used by multiplayer gamers for team communication and offers low memory usage, low latency, high audio clarity, and strong reliability.
 
 
-## 快速开始
+## Quick Start
 
-目前 TeamSpeak 的官方客户端有三个版本（TeamSpeak3、TeamSpeak5 与 TeamSpeak6），您仅需安装一个即可。
+TeamSpeak currently offers three official client versions (`TeamSpeak3`, `TeamSpeak5`, and `TeamSpeak6`). You only need to install one of them.
 
-| 客户端 | 属性 | 优点 | 官方中文 | 注册账户 |
+| Client | Status | Highlights | Official Chinese | Account Required |
 | :----: | :----: | :----: | :----: | :----: |
-| TeamSpeak3 | 稳定版 | 极简 UI、内存占用小 | ✕ | 可选 |
-| TeamSpeak5 | 测试版 | 现代 UI、更为便利 | ✓ | 必须 |
-| TeamSpeak6 | 测试版 | 现代 UI、屏幕共享 | ✓ | 必须 |
+| TeamSpeak3 | Stable | Minimal UI, low memory usage | ✕ | Optional |
+| TeamSpeak5 | Beta | Modern UI, more convenient | ✓ | Required |
+| TeamSpeak6 | Beta | Modern UI, screen sharing | ✓ | Required |
 
 ### TeamSpeak6
 
 <Steps>
-#### 安装客户端（TS6）
+#### Install the Client (TS6)
 
-请根据您设备的系统环境下载所需 TeamSpeak6 客户端安装包，并安装 TeamSpeak6 客户端。
+Download the TeamSpeak6 installer appropriate for your operating system and install it.
 
-| TeamSpeak6 | 版本 | 下载 |
+| TeamSpeak6 | Version | Download |
 | :----: | :----: | :----: |
-| Windows x64 | V6.0.0-beta5.3 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.msi) |
-| MacOS ARM | V6.0.0-beta5.3 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-arm.dmg) |
-| MacOS Intel | V6.0.0-beta5.3 | [官方源](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-intel.dmg) |
-| Linux | V6.0.0-beta5.3 | [官方源](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.tar.gz) |
+| Windows x64 | V6.0.0-beta5.3 | [Official Mirror](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.msi) |
+| MacOS ARM | V6.0.0-beta5.3 | [Official Mirror](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-arm.dmg) |
+| MacOS Intel | V6.0.0-beta5.3 | [Official Mirror](https://files-services.teamspeak.app/pre_releases/client/6.0.0-beta5.3/teamspeak-client-intel.dmg) |
+| Linux | V6.0.0-beta5.3 | [Official Mirror](https://files.teamspeak-services.com/pre_releases/client/6.0.0-beta5.3/teamspeak-client.tar.gz) |
 
-#### 注册 myTeamSpeak 账户
+#### Register a myTeamSpeak Account
 
 <Callout type="warning">
-  **强制要求**：TeamSpeak6 客户端必须登录 myTeamSpeak 账户！\
-  请您依照本步骤注册 myTeamSpeak 账户，若您已经拥有 myTeamSpeak 账户则可跳过此步骤。\
-  如果您无意注册 myTeamSpeak 账户，也可选择使用 TeamSpeak3 客户端，其无需 myTeamSpeak 账户也可使用。
+  **Required**: TeamSpeak6 requires signing in with a myTeamSpeak account!\
+  Follow this step to register one, or skip it if you already have an account.\
+  If you prefer not to create a myTeamSpeak account, you can use the TeamSpeak3 client instead, which does not require an account.
 </Callout>
 
-请前往 [https://www.myteamspeak.com/register](https://www.myteamspeak.com/register) 网页注册 myTeamSpeak 账户，键入您的用户名、邮箱、密码以及同意服务条款并提交注册表单。
+Go to [https://www.myteamspeak.com/register](https://www.myteamspeak.com/register), fill in your username, email, and password, agree to the Terms of Service, and submit the form.
 
-   ![注册账户](/images/docs/wiki/teamspeak_user_guide/register_account.png)
+   ![Register Account](/images/docs/wiki/teamspeak_user_guide/register_account.png)
 
-注册表单提交成功后，您的邮箱将会收到验证邮件，点击验证链接以完成注册。
+After submission, you will receive a verification email. Click the verification link to complete registration.
 
-   ![验证邮箱](/images/docs/wiki/teamspeak_user_guide/email_verification.png)
+   ![Email Verification](/images/docs/wiki/teamspeak_user_guide/email_verification.png)
 
-#### 后续步骤
+#### Next Steps
 
 <Callout type="info">
-  您可参照 TeamSpeak5 客户端使用指南的[后续步骤](#登录客户端)，以设置 TeamSpeak6 客户端，各配置项并无太大变化。\
-  屏幕共享功能目前仅限 TeamSpeak6 服务端配合 TeamSpeak6 客户端使用，[点击此处](ts3server:/ts.our.moe)一键加入我们提供的 TeamSpeak6 服务器，您也可以通过服务器地址加入：ts.our.moe 。
+  You can follow the [next steps](#log-in-to-the-client) in the TeamSpeak5 section to configure your TeamSpeak6 client; the settings are largely the same.\
+  Screen sharing is currently supported only between a TeamSpeak6 server and TeamSpeak6 clients. [Click here](ts3server:/ts.our.moe) to join our TeamSpeak6 server directly, or connect using the address: `ts.our.moe`.
 </Callout>
 </Steps>
 
 ### TeamSpeak5
 
 <Steps>
-#### 安装客户端（TS5）
+#### Install the Client (TS5)
 
-请根据您设备的系统环境下载所需 TeamSpeak5 客户端安装包，并安装 TeamSpeak5 客户端。
+Download the TeamSpeak5 installer appropriate for your operating system and install it.
 
-| TeamSpeak5 | 版本 | 下载 |
+| TeamSpeak5 | Version | Download |
 | :----: | :----: | :----: |
-| Windows x64 | V5.0.0-beta77 | [官方源](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.msi) |
-| MacOS | V5.0.0-beta77 | [官方源](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.dmg) |
-| Linux | V5.0.0-beta77 | [官方源](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.tar.gz) |
+| Windows x64 | V5.0.0-beta77 | [Official Mirror](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.msi) |
+| MacOS | V5.0.0-beta77 | [Official Mirror](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.dmg) |
+| Linux | V5.0.0-beta77 | [Official Mirror](https://files.teamspeak-services.com/pre_releases/client/5.0.0-beta77/teamspeak-client.tar.gz) |
 
-#### 注册 myTeamSpeak 账户
+#### Register a myTeamSpeak Account
 
 <Callout type="warning">
-  **强制要求**：TeamSpeak5 客户端必须登录 myTeamSpeak 账户！\
-  请您依照本步骤注册 myTeamSpeak 账户，若您已经拥有 myTeamSpeak 账户则可跳过此步骤。\
-  如果您无意注册 myTeamSpeak 账户，也可选择使用 TeamSpeak3 客户端，其无需 myTeamSpeak 账户也可使用。
+  **Required**: TeamSpeak5 requires signing in with a myTeamSpeak account!\
+  Follow this step to register one, or skip it if you already have an account.\
+  If you prefer not to create a myTeamSpeak account, you can use the TeamSpeak3 client instead, which does not require an account.
 </Callout>
 
-请前往 [https://www.myteamspeak.com/register](https://www.myteamspeak.com/register) 网页注册 myTeamSpeak 账户，键入您的用户名、邮箱、密码以及同意服务条款并提交注册表单。
+Go to [https://www.myteamspeak.com/register](https://www.myteamspeak.com/register), fill in your username, email, and password, agree to the Terms of Service, and submit the form.
 
-   ![注册账户](/images/docs/wiki/teamspeak_user_guide/register_account.png)
+   ![Register Account](/images/docs/wiki/teamspeak_user_guide/register_account.png)
 
-注册表单提交成功后，您的邮箱将会收到验证邮件，点击验证链接以完成注册。
+After submission, you will receive a verification email. Click the verification link to complete registration.
 
-   ![验证邮箱](/images/docs/wiki/teamspeak_user_guide/email_verification.png)
+   ![Email Verification](/images/docs/wiki/teamspeak_user_guide/email_verification.png)
 
-#### 登录客户端
+#### Log In to the Client
 
-当您首次启动客户端，应当会提示您登录 myTeamSpeak 账户，键入您先前注册 myTeamSpeak 账户的用户名与密码以登录。
+When you first launch the client, you will be prompted to sign in with your myTeamSpeak account. Enter the username and password you registered above.
 
-   ![登录客户端](/images/docs/wiki/teamspeak_user_guide/login_client.png)
+   ![Log In to Client](/images/docs/wiki/teamspeak_user_guide/login_client.png)
 
-#### 修改客户端语言
+#### Change Client Language
 
-点击左上角“齿轮”图标打开设置页面，在左侧侧边栏切换到 Appearance（外观）选项卡，找到 Language（语言）配置项，将语言修改为“中文（简体）”，修改完成后重启客户端以应用设置。
+Click the gear icon in the top-left corner to open Settings, switch to `Appearance` in the left sidebar, locate `Language`, select your preferred language (e.g., Simplified Chinese or English), and restart the client to apply the change.
 
-   ![汉化客户端](/images/docs/wiki/teamspeak_user_guide/language.png)
+   ![Change Client Language](/images/docs/wiki/teamspeak_user_guide/language.png)
 
-#### 修改频道展示昵称
+#### Change Channel Display Nickname
 
-点击左上角“齿轮”图标打开设置页面，在左侧侧边栏切换到 Identities（身份）选项卡，找到 Details（详细信息）/ Nickname（昵称）配置项，自定义您的频道展示名称。
+Click the gear icon in the top-left corner to open Settings, switch to `Identities` in the left sidebar, locate `Details` / `Nickname`, and customize your display name.
 
-   ![修改频道展示昵称](/images/docs/wiki/teamspeak_user_guide/modify_nickname.png)
+   ![Modify Nickname](/images/docs/wiki/teamspeak_user_guide/modify_nickname.png)
 
-#### 连接服务器
+#### Connect to the Server
 
-您可在客户端左上角的搜索框中键入域名（或 IP 地址），按下回车键以连接至服务器，也可以在主界面的完成连接服务器的操作，更多进阶操作欢迎您自行探索。
+Enter the domain (or IP address) in the search bar at the top-left of the client and press Enter to connect, or connect directly from the main screen.
 
 <Callout type="info">
-  [点击此处](ts3server:/ts.our.moe)一键加入我们提供的 TeamSpeak 服务器，您也可以通过服务器地址加入：ts.our.moe 。
+  [Click here](ts3server:/ts.our.moe) to join our TeamSpeak server directly, or connect using the address: `ts.our.moe`.
 </Callout>
 
-   ![连接服务器](/images/docs/wiki/teamspeak_user_guide/join_server_ts5.png)
+   ![Join Server TS5](/images/docs/wiki/teamspeak_user_guide/join_server_ts5.png)
 </Steps>
 
 ### TeamSpeak3
 
 <Steps>
-#### 安装客户端（TS3）
+#### Install the Client (TS3)
 
-请根据您设备的系统环境下载所需 TeamSpeak3 客户端安装包，并安装 TeamSpeak3 客户端。
+Download the TeamSpeak3 installer appropriate for your operating system and install it.
 
-| TeamSpeak3 | 版本 | 下载 |
+| TeamSpeak3 | Version | Download |
 | :----: | :----: | :----: |
-| Windows x64 | V3.6.2 | [官方源](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-win64-3.6.2.exe) |
-| MacOS | V3.6.2 | [官方源](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-macosx-3.6.2.dmg) |
-| Linux | V3.6.2 | [官方源](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-linux_amd64-3.6.2.run) |
+| Windows x64 | V3.6.2 | [Official Mirror](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-win64-3.6.2.exe) |
+| MacOS | V3.6.2 | [Official Mirror](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-macosx-3.6.2.dmg) |
+| Linux | V3.6.2 | [Official Mirror](https://files.teamspeak-services.com/releases/client/3.6.2/TeamSpeak3-Client-linux_amd64-3.6.2.run) |
 
-#### 汉化客户端
+#### Install a Chinese Language Pack (Optional)
 
-TeamSpeak 官方并不提供 TeamSpeak3 客户端的简体中文界面，如果您需要使用简体中文界面，请下载 [中文语言包](https://github.com/VigorousPro/TS3-Translation_zh-CN/releases/download/snapshot/Chinese_Translation_zh-CN.ts3_translation) 并安装即可。
+TeamSpeak does not officially include a Simplified Chinese interface for TeamSpeak3. If you need one, download and install the [Chinese Language Pack](https://github.com/VigorousPro/TS3-Translation_zh-CN/releases/download/snapshot/Chinese_Translation_zh-CN.ts3_translation).
 
-#### 连接服务器
+#### Connect to the Server
 
-在您安装好 TeamSpeak3 客户端后，打开 Connections（连接）菜单，点击 Connect（连接）按钮，打开连接窗口。\
-填写您要连接的服务器地址，和您的用户名，点击 Connect（连接）按钮，即可连接至服务器。
+After installing TeamSpeak3, open the `Connections` menu and click `Connect`.\
+Enter the server address and your nickname, then click `Connect`.
 
 <Callout type="info">
-  [**点击此处**](ts3server:/ts.our.moe) 一键加入我们提供的 TeamSpeak 服务器，您也可以通过服务器地址加入：ts.our.moe 。
+  [**Click here**](ts3server:/ts.our.moe) to join our TeamSpeak server directly, or connect using the address: `ts.our.moe`.
 </Callout>
 
-   ![连接服务器](/images/docs/wiki/teamspeak_user_guide/join_server.png)
+   ![Join Server TS3](/images/docs/wiki/teamspeak_user_guide/join_server.png)
 </Steps>
 
-## 快速连接
+## Quick Connect
 
 <Callout type="warning">
-  **注意**：我们强烈推荐您下载官方客户端使用。\
-   TeamSpeak Web 客户端为开源项目，非 TeamSpeak 官方提供，部分功能尚未完善，更多特性仅限 TeamSpeak 官方客户端使用，若您需要使用 TeamSpeak 全部功能，请下载官方客户端使用。
+  **Note**: We strongly recommend downloading an official client.\
+  The TeamSpeak Web client is an open-source project and not officially provided by TeamSpeak. Some features are incomplete and only available in the official clients.
 </Callout>
 
-[点击此处](https://ts.yaasasi.cn/) 访问我们提供的 Web 客户端，打开 Connections（连接）菜单，填写您的用户名，点击 Connect（连接）按钮，即可一键加入我们提供的 TeamSpeak 服务器。
+[Click here](https://ts.yaasasi.cn/) to open our Web client, open the `Connections` menu, enter your nickname, and click `Connect` to join our TeamSpeak server.

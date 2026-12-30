@@ -1,18 +1,18 @@
 export default {
   "previous_playthrough": {
-    "title": "Previous Playthrough",
+    "title": "Ourmoe · Previous Playthroughs",
     "theme": {
       "copyPage": false
     }
   },
   "lifecycle_of_playthrough": {
-    "title": "Life Cycle of Playthrough",
+    "title": "Ourmoe · Playthrough Lifecycle",
     "theme": {
       "copyPage": false
     }
   },
   "losenone_previous_playthrough": {
-    "title": "Losenone · Previous Playthrough",
+    "title": "Losenone · Previous Playthroughs",
     "theme": {
       "copyPage": false
     }
@@ -24,7 +24,7 @@ export default {
     }
   },
   "minecraft_account_verification_failed": {
-    "title": "Minecraft Account Verification Failed",
+    "title": "Fixing Minecraft Account Verification Failure",
     "theme": {
       "copyPage": false
     }
@@ -36,7 +36,7 @@ export default {
     }
   },
   "losenone_skin_user_guide": {
-    "title": "Losenone · Community Skin Server User Guide",
+    "title": "Losenone · Community Skin Site Guide",
     "theme": {
       "copyPage": false
     }

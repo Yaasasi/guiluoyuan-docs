@@ -1,14 +1,102 @@
 ---
-title: Losenone · Community Skin Server User Guide
+title: Losenone · Community Skin Site Guide
 ---
 
 import { Callout } from 'nextra/components'
 
 
-# Losenone · Community Skin Server User Guide
+# Losenone · Community Skin Site Guide
 
-<Callout type="error">
-  The current version of this guide has expired and is no longer valid. A new version is under construction and we are working hard to improve it!\
-  This content is not available in your language. The following is available in Simplified Chinese.\
-   ( ⓛ ω ⓛ &#42;)
+<Callout type="info">
+  Both the community skin site and this guide are still under active development and are not final versions. Thank you for your patience and understanding.
 </Callout>
+
+
+## Create an Account
+
+1. Visit the [Skin Site Sign-Up Page](https://user.losenone.cn/auth/signup). You should see the registration screen shown below.
+
+   ![Registration Example 1-1](/images/docs/wiki/losenone_skin_user_guide/1-1.png)
+
+2. Enter your email address in the `Email` field as shown below, then click `Send Code` to request a verification code.
+
+   ![Registration Example 1-2](/images/docs/wiki/losenone_skin_user_guide/1-2.png)
+
+3. Open your inbox and find the verification email from "Losenone Accounts". Copy the code and paste it into the verification code input field shown above.
+
+   ![Registration Example 1-3](/images/docs/wiki/losenone_skin_user_guide/1-3.png)
+
+4. Fill in your username and password, double-check your details, and click `Sign Up` to finish registering.
+
+   ![Registration Example 1-4](/images/docs/wiki/losenone_skin_user_guide/1-4.png)
+
+
+## Configure Your Account
+
+1. After registering and signing in, you will return to the skin site homepage. Click the `App` button in the top-right corner to open your dashboard.
+
+   ![Dashboard Example 2-1](/images/docs/wiki/losenone_skin_user_guide/2-1.png)
+
+2. Select the `Profiles` tab in the top menu and click `Create profile`. Enter your in-game ID in the dialog, verify it, and click `Create Profile`.
+
+   ![Dashboard Example 2-2](/images/docs/wiki/losenone_skin_user_guide/2-2.png)
+
+3. Switch to the `Textures` tab and click `Create texture`. Fill in the following fields: Name (skin name), Description (optional), File (the skin image file to upload), and Type (skin model type). Once confirmed, click `Create Texture`.
+
+   ![Dashboard Example 2-3](/images/docs/wiki/losenone_skin_user_guide/2-3.png)
+
+4. Find your newly uploaded skin in the list and click `Use`. Choose the profile you want to apply it to in order to finish binding the skin.
+
+   ![Dashboard Example 2-4](/images/docs/wiki/losenone_skin_user_guide/2-4.png)
+
+
+## Link a Licensed Minecraft Account (Optional)
+
+1. In the dashboard top menu, open the `Settings` tab, locate the `Mojang Verification` section, and click `Bind Minecraft Account (Mojang Official)`.
+
+   ![Bind Licensed Account 1](/images/docs/wiki/losenone_skin_user_guide/1.png)
+
+2. Your browser will redirect to the Microsoft sign-in page. Select an already signed-in Microsoft account or sign in with the Microsoft credentials linked to your licensed *Minecraft* account.
+
+   ![Bind Licensed Account 2](/images/docs/wiki/losenone_skin_user_guide/2.png)
+
+3. After signing in, you will see a permission request page. Click `Accept` to authorize the skin site to access your Xbox Live account info.
+
+   ![Bind Licensed Account 3](/images/docs/wiki/losenone_skin_user_guide/3.png)
+
+4. Once authorized, the page will display `Processing verification …`. Please wait a moment.
+
+   ![Bind Licensed Account 4](/images/docs/wiki/losenone_skin_user_guide/4.png)
+
+5. After verification succeeds, the binding confirmation and linked profile details will be displayed. Click `Return to Settings` to go back.
+
+   ![Bind Licensed Account 5](/images/docs/wiki/losenone_skin_user_guide/5.png)
+
+6. From the dropdown menu, choose the profile (e.g., your main profile) you want to associate so that your licensed account's skin applies to it.
+
+   ![Bind Licensed Account 6](/images/docs/wiki/losenone_skin_user_guide/6.png)
+
+
+## Join the Server
+
+### Minecraft: Java Edition
+
+#### PCL2 Launcher
+
+1. Launch PCL2 and download *Minecraft: Java Edition*.
+2. Open the version settings for *Minecraft: Java Edition*, scroll to the bottom server/login options, choose third-party login, and enter the authentication server URL: `https://api.losenone.cn/accounts/yggdrasil`.
+
+   ![PCL2 Configuration Example](/images/docs/wiki/losenone_skin_user_guide/pcl_conf.png)
+
+3. Return to the launcher home screen, enter the skin site account and password you registered earlier, and click Launch.
+
+#### HMCL Launcher
+
+1. Click the `+` icon next to the account list.
+2. Select `authlib-injector` as the login method.
+3. Click `Manage Auth Servers`.
+4. Enter `https://api.losenone.cn/accounts/yggdrasil` in the popup window and click `Confirm`.
+5. Select the newly added authentication server from the dropdown list.
+6. Enter your skin site account and password, then click `Confirm`.
+
+   ![HMCL Configuration Example](/images/docs/wiki/losenone_skin_user_guide/hmcl_conf.png)
