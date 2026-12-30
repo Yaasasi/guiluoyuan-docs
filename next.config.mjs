@@ -35,6 +35,15 @@ export default withNextra({
             value: 'public, max-age=31536000, immutable'
           }
         ]
+      },
+      {
+        source: '/images/gallery/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=2592000, stale-while-revalidate=86400'
+          }
+        ]
       }
     ]
   }
